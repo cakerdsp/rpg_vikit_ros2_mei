@@ -74,6 +74,10 @@ cam2world (const Vector2d& uv) const
 Vector2d PinholeCamera::
 world2cam(const Vector3d& xyz) const
 {
+  if (xyz[2] <= 1e-12)
+  {
+    return Vector2d(-1.0, -1.0);
+  }
   return world2cam(project2d(xyz));
 }
 
